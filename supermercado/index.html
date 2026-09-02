@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SuperFresco | Tu Supermercado Online</title>
+  <meta name="description" content="Template moderno y rápido de supermercado online con catálogo interactivo, carrito de compras y checkout simulado.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <aside class="top-bar" aria-label="Aviso promocional">
+    <div class="container top-bar-content">
+      <span class="badge-flash">⚡ OFERTA EXPRESS</span>
+      <span>Envíos <strong>GRATIS</strong> en compras sobre $20.000 • Entrega en menos de 45 minutos</span>
+      <div class="top-bar-links">
+        <a href="#contacto">Ayuda</a>
+        <a href="#horarios">Horarios</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Navigation Header -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-content">
+      <!-- Brand Logo -->
+      <a href="#" class="brand-logo" aria-label="SuperFresco Inicio">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">Super<span>Fresco</span></span>
+          <span class="brand-tagline">Express & Market</span>
+        </div>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Buscar frutas, leche, pan, bebidas..." autocomplete="off">
+          <button id="clearSearchBtn" class="clear-search-btn hidden" aria-label="Limpiar búsqueda">&times;</button>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="header-actions">
+        <div class="delivery-info">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <div class="delivery-text">
+            <span class="label">Entregar en:</span>
+            <strong class="location">Santiago Centro</strong>
+          </div>
+        </div>
+
+        <button class="cart-btn" id="openCartBtn" aria-label="Abrir carrito de compras">
+          <div class="cart-icon-wrapper">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span class="cart-badge" id="cartCountBadge">0</span>
+          </div>
+          <div class="cart-total-preview">
+            <span class="cart-preview-label">Mi Carrito</span>
+            <strong class="cart-preview-amount" id="cartTotalPreview">$0</strong>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Categories Pill Bar -->
+  <nav class="categories-bar" aria-label="Categorías de productos">
+    <div class="container categories-scroller" id="categoriesContainer">
+      <!-- Rendered dynamically by JS -->
+    </div>
+  </nav>
+
+  <!-- Hero Promo Banner -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="hero-tag">🌟 Ofertas de la Semana</span>
+          <h1 class="hero-title">Frescura de la huerta directo a tu mesa</h1>
+          <p class="hero-subtitle">Descuentos de hasta un 35% en frutas de estación, verduras seleccionadas y carnes premium.</p>
+          <div class="hero-actions">
+            <a href="#catalogo" class="btn btn-primary" id="explorePromoBtn">Explorar Catálogo</a>
+            <span class="hero-guarantee">✓ Calidad garantizada o te devolvemos el dinero</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-badge-float float-1">
+            <span class="icon">🥑</span>
+            <div>
+              <strong>100% Fresco</strong>
+              <small>Del campo al hogar</small>
+            </div>
+          </div>
+          <div class="hero-badge-float float-2">
+            <span class="icon">🚀</span>
+            <div>
+              <strong>Envío Rápido</strong>
+              <small>En 35-45 min</small>
+            </div>
+          </div>
+          <div class="hero-illustration">
+            <span class="hero-emoji-main">🛒</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Features Bar -->
+  <section class="features-bar">
+    <div class="container features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🚚</div>
+        <div>
+          <h4>Despacho Veloz</h4>
+          <p>En menos de 45 min en tu puerta</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🌱</div>
+        <div>
+          <h4>Productos Frescos</h4>
+          <p>Selección diaria y calidad máxima</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💳</div>
+        <div>
+          <h4>Pago 100% Seguro</h4>
+          <p>Tarjetas, transferencias y efectivo</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🏷️</div>
+        <div>
+          <h4>Precios Imbatibles</h4>
+          <p>Ofertas y promociones semanales</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Catalog Section -->
+  <main class="catalog-section" id="catalogo">
+    <div class="container">
+      <!-- Section Header with Controls -->
+      <div class="catalog-header">
+        <div class="catalog-title-group">
+          <h2 id="currentCategoryTitle">Todos los Productos</h2>
+          <span class="catalog-count" id="productCountLabel">12 productos disponibles</span>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="filter-group">
+            <label for="sortSelect">Ordenar por:</label>
+            <select id="sortSelect" class="select-styled">
+              <option value="popular">Más destacados</option>
+              <option value="price-asc">Menor precio</option>
+              <option value="price-desc">Mayor precio</option>
+              <option value="discount">Mayor descuento</option>
+              <option value="name">Alfabético (A-Z)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="productsGrid">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">🔍</div>
+        <h3>No encontramos productos para tu búsqueda</h3>
+        <p>Prueba con otros términos o limpia los filtros activos.</p>
+        <button class="btn btn-secondary" id="resetFiltersBtn">Ver todos los productos</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Cart Drawer Overlay -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- Cart Drawer Slide-out -->
+  <div class="cart-drawer" id="cartDrawer" aria-modal="true" role="dialog" aria-label="Carrito de compras">
+    <div class="cart-drawer-header">
+      <div class="cart-header-title">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <h3>Tu Carrito (<span id="cartDrawerItemsCount">0</span>)</h3>
+      </div>
+      <button class="btn-close" id="closeCartBtn" aria-label="Cerrar carrito">&times;</button>
+    </div>
+
+    <!-- Free Shipping Progress Tracker -->
+    <div class="shipping-tracker" id="shippingTracker">
+      <div class="shipping-info">
+        <span id="shippingStatusText">Agrega $20.000 para <strong>Envío Gratis</strong></span>
+        <span class="shipping-percent" id="shippingPercentText">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="shippingProgressBar"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items List -->
+    <div class="cart-items-container" id="cartItemsContainer">
+      <!-- Items dynamically added here -->
+    </div>
+
+    <!-- Cart Footer & Checkout Button -->
+    <div class="cart-drawer-footer" id="cartFooter">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotalText">$0</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>Costo de Envío</span>
+        <span id="cartShippingText" class="free-badge-text">$2.990</span>
+      </div>
+      <div class="cart-summary-row total">
+        <strong>Total a pagar</strong>
+        <strong class="total-amount" id="cartFinalTotalText">$0</strong>
+      </div>
+
+      <button class="btn btn-primary btn-block checkout-btn" id="proceedCheckoutBtn">
+        <span>Proceder al Pago</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+
+      <button class="btn-clear-cart" id="clearCartBtn">Vaciar carrito</button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop hidden" id="checkoutModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Finalizar Pedido</h3>
+        <button class="btn-close" id="closeCheckoutModal">&times;</button>
+      </div>
+      <div class="modal-body" id="checkoutFormStep">
+        <form id="checkoutForm" onsubmit="return false;">
+          <div class="form-group">
+            <label for="customerName">Nombre Completo *</label>
+            <input type="text" id="customerName" placeholder="Ej. Juan Pérez" required>
+          </div>
+          <div class="form-group">
+            <label for="customerAddress">Dirección de Entrega *</label>
+            <input type="text" id="customerAddress" placeholder="Ej. Av. Providencia 1234, Depto 502" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="customerPhone">Teléfono de Contacto *</label>
+              <input type="tel" id="customerPhone" placeholder="+56 9 1234 5678" required>
+            </div>
+            <div class="form-group">
+              <label for="paymentMethod">Método de Pago</label>
+              <select id="paymentMethod" class="select-styled">
+                <option value="card">💳 Tarjeta Débito / Crédito</option>
+                <option value="transfer">🏦 Transferencia Bancaria</option>
+                <option value="cash">💵 Efectivo contra entrega</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="order-summary-box">
+            <h4>Resumen del Pedido</h4>
+            <div class="order-preview-items" id="checkoutItemsPreview"></div>
+            <div class="order-final-price">
+              <span>Total a Pagar:</span>
+              <strong id="checkoutTotalText">$0</strong>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-confirm-order" id="confirmOrderBtn">
+            Confirmar y Realizar Pedido
+          </button>
+        </form>
+      </div>
+
+      <!-- Checkout Success Step -->
+      <div class="modal-body hidden" id="checkoutSuccessStep">
+        <div class="success-screen">
+          <div class="success-icon-bubble">✓</div>
+          <h3>¡Pedido Confirmado con Éxito!</h3>
+          <p>Tu orden <strong id="orderNumberCode">#SF-82914</strong> ya está siendo preparada con cuidado por nuestro equipo.</p>
+          <div class="delivery-estimate-card">
+            <span>⏱️ Tiempo estimado de llegada:</span>
+            <strong>30 - 45 minutos</strong>
+          </div>
+          <button class="btn btn-primary" id="finishOrderBtn">Volver a la Tienda</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <div class="brand-logo footer-logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </div>
+          <span class="brand-name">Super<span>Fresco</span></span>
+        </div>
+        <p>Tu supermercado online con la mejor selección de productos frescos y de calidad garantizada entregados en la puerta de tu hogar.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Categorías</h4>
+        <ul>
+          <li><a href="#catalogo" data-cat="frutas">Frutas y Verduras</a></li>
+          <li><a href="#catalogo" data-cat="lacteos">Lácteos y Huevos</a></li>
+          <li><a href="#catalogo" data-cat="panaderia">Panadería y Pastelería</a></li>
+          <li><a href="#catalogo" data-cat="carnes">Carnes y Pescados</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Servicio al Cliente</h4>
+        <ul>
+          <li><a href="#">Preguntas Frecuentes</a></li>
+          <li><a href="#">Zonas de Cobertura</a></li>
+          <li><a href="#">Políticas de Devolución</a></li>
+          <li><a href="#">Términos y Condiciones</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Horarios de Entrega</h4>
+        <p>Lunes a Sábado: 08:00 - 21:30 hrs</p>
+        <p>Domingos y Festivos: 09:00 - 19:00 hrs</p>
+        <div class="safe-payment-badges">
+          <span>🔒 Pago Seguro SSL</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <p>© 2026 SuperFresco Express. Todos los derechos reservados. Template demo supermercado.</p>
+        <p>Integrado con <strong>Orquesta MCP</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
